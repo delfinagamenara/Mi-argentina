@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>miArgentina (Clon educativo)</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --morado:#3F3FD1;
+    --morado-fuerte:#3232B8;
+    --morado-claro:#5C5CE0;
+    --morado-bg:#EFEFFB;
+    --blanco:#FFFFFF;
+    --gris-texto:#2C2C3A;
+    --gris-claro:#8A8A9A;
+    --gris-fondo:#F2F2F6;
+    --borde:#E8E8F0;
+    --verde-ok:#1FA45C;
+    --verde-bg:#D9F2E3;
+    --naranja-warn:#E8932C;
+    --naranja-bg:#FCF0DE;
+    --rojo:#D64545;
+    --rosa-bg:#FBE2E2;
+    --radius:18px;
+    --shadow: 0 4px 16px rgba(63,63,209,0.10);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{margin:0;padding:0;height:100%;font-family:'Nunito Sans',sans-serif; background:var(--morado);}
+  button{font-family:inherit;}
+
+  #phone{
+    max-width:430px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--gris-fondo);
+    position:relative;
+    overflow-x:hidden;
+    box-shadow:0 0 40px rgba(0,0,0,0.25);
+  }
+
+  .statusbar{height:14px;}
+
+  /* ===== Top header morado curvo (home) ===== */
+  .topbar{
+    background:var(--morado);
+    color:white;
+    padding:14px 18px 30px;
+    border-radius:0 0 28px 28px;
+    position:relative;
+  }
+  .topbar-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:6px;
+  }
+  .menu-btn{
+    background:none;
+    border:none;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand{
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:-0.3px;
+  }
+  .brand .mi{font-weight:400;}
+  .avatar-circle{
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,0.25);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:13px;
+    border:2px solid white;
+    cursor:pointer;
+    position:relative;
+  }
+  .avatar-check{
+    position:absolute;
+    bottom:-3px; right:-3px;
+    width:14px;height:14px;
+    background:var(--verde-ok);
+    border-radius:50%;
+    border:2px solid var(--morado);
+    display:flex;align-items:center;justify-content:center;
+    font-size:8px;
+    color:white;
+  }
+  .topbar .greeting{
+    text-align:center;
+    font-size:15px;
+    font-weight:600;
+    margin:6px 0 0;
+  }
+
+  /* ===== Top header simple para subpáginas ===== */
+  .subpage-header{
+    background:var(--morado);
+    color:white;
+    padding:16px 14px 20px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border-radius:0 0 22px 22px;
+  }
+  .subpage-header h1{
+    font-size:17px;
+    margin:0;
+    font-weight:700;
+  }
+  .back-btn{
+    background:rgba(255,255,255,0.18);
+    border:none;
+    color:white;
+    width:34px;height:34px;
+    border-radius:50%;
+    font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+
+  .content{
+    padding:16px 14px 40px;
+  }
+
+  .section-title{
+    font-size:16px;
+    font-weight:800;
+    color:var(--gris-texto);
+    margin:20px 4px 12px;
+  }
+  .section-title.first{margin-top:6px;}
+
+  /* ===== Tarjeta de alerta (dengue) ===== */
+  .alert-card{
+    background:white;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:16px;
+    margin-top:-22px;
+    position:relative;
+    z-index:2;
+    margin-bottom:14px;
+  }
+  .alert-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .alert-card h3{
+    font-size:14.5px;
+    font-weight:700;
+    margin:0;
+    color:var(--gris-texto);
+    line-height:1.3;
+  }
+  .alert-close{
+    background:none;border:none;color:var(--gris-claro);
+    font-size:16px; cursor:pointer; flex-shrink:0; padding:2px;
+  }
+  .alert-card p{
+    font-size:12.5px;
+    color:var(--gris-claro);
+    line-height:1.5;
+    margin:8px 0 0;
+  }
+  .alert-card a{color:var(--morado); font-weight:600; text-decoration:none;}
+
+  /* ===== Tarjeta turnos / generica con icono grande ===== */
+  .feature-card{
+    background:white;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:16px;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    cursor:pointer;
+  }
+  .feature-icon{
+    width:48px;height:48px;
+    flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    color:var(--morado);
+  }
+  .feature-body p{
+    margin:0 0 8px;
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--gris-texto);
+  }
+  .feature-btn{
+    background:var(--morado);
+    color:white;
+    border:none;
+    border-radius:20px;
+    padding:8px 18px;
+    font-size:12.5px;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  /* ===== Tarjeta credenciales (verde) ===== */
+  .status-card{
+    background:var(--verde-bg);
+    border-radius:var(--radius);
+    padding:18px 16px;
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    cursor:pointer;
+  }
+  .status-card.warn{background:var(--naranja-bg);}
+  .status-card p{
+    margin:0;
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--gris-texto);
+    line-height:1.3;
+  }
+  .status-icon-wrap{
+    position:relative;
+    flex-shrink:0;
+    color:var(--morado);
+    font-size:30px;
+  }
+  .status-badge{
+    position:absolute;
+    bottom:-4px; right:-6px;
+    width:20px;height:20px;
+    border-radius:50%;
+    background:var(--verde-ok);
+    color:white;
+    font-size:11px;
+    display:flex;align-items:center;justify-content:center;
+    border:2px solid var(--verde-bg);
+  }
+  .status-badge.warn{background:var(--naranja-warn); border-color:var(--naranja-bg);}
+
+  /* ===== Grid de accesos ===== */
+  .quick-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+  }
+  .quick-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+    border:none;
+    background:white;
+    border-radius:14px;
+    padding:14px 4px 12px;
+    box-shadow:var(--shadow);
+  }
+  .quick-icon{
+    font-size:24px;
+    color:var(--morado);
+    height:26px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .quick-label{
+    font-size:11px;
+    text-align:center;
+    color:var(--gris-texto);
+    font-weight:600;
+    line-height:1.2;
+  }
+
+  /* ===== Banner completar perfil ===== */
+  .profile-banner{
+    background:var(--rosa-bg);
+    border-radius:var(--radius);
+    padding:18px 16px;
+    margin-top:22px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    cursor:pointer;
+    overflow:hidden;
+  }
+  .profile-banner-icon{
+    font-size:34px;
+    color:var(--morado);
+    flex-shrink:0;
+  }
+  .profile-banner h3{margin:0 0 3px; font-size:14.5px; color:var(--gris-texto); font-weight:800;}
+  .profile-banner p{margin:0; font-size:12px; color:var(--gris-claro);}
+
+  /* ===== Cards genéricas (listas: documentos, vehiculos, etc) ===== */
+  .card{
+    background:white;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:14px;
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    cursor:pointer;
+    transition:transform .1s;
+  }
+  .card:active{transform:scale(0.98);}
+  .card-icon{
+    width:46px;height:46px;
+    border-radius:12px;
+    background:var(--morado-bg);
+    color:var(--morado);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+    flex-shrink:0;
+  }
+  .card-body{flex:1; min-width:0;}
+  .card-title{
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--gris-texto);
+    margin:0 0 2px;
+  }
+  .card-sub{
+    font-size:12.5px;
+    color:var(--gris-claro);
+    margin:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .card-chevron{
+    color:var(--gris-claro);
+    font-size:18px;
+  }
+  .badge{
+    font-size:10.5px;
+    font-weight:700;
+    padding:3px 8px;
+    border-radius:20px;
+    background:var(--verde-bg);
+    color:var(--verde-ok);
+    white-space:nowrap;
+  }
+  .badge.warn{background:var(--naranja-bg);color:var(--naranja-warn);}
+  .badge.danger{background:var(--rosa-bg); color:var(--rojo);}
+
+  .lock-note{
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    background:#FFF7E8;
+    border:1px solid #F3DDAA;
+    border-radius:12px;
+    padding:10px 12px;
+    font-size:11.5px;
+    color:#8A6A1F;
+    margin-bottom:14px;
+    line-height:1.4;
+  }
+
+  /* ===== Credencial (detalle documento) ===== */
+  .doc-credential{
+    background:linear-gradient(135deg, var(--morado), var(--morado-fuerte));
+    border-radius:18px;
+    padding:20px;
+    color:white;
+    margin-bottom:16px;
+    box-shadow:var(--shadow);
+  }
+  .doc-credential .doc-type{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    opacity:0.8;
+    margin:0 0 14px;
+    font-weight:700;
+  }
+  .doc-credential .doc-name{
+    font-size:19px;
+    font-weight:700;
+    margin:0 0 2px;
+  }
+  .doc-credential .doc-id{
+    font-size:13px;
+    opacity:0.85;
+    margin:0 0 14px;
+    letter-spacing:0.5px;
+  }
+  .doc-credential .doc-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    border-top:1px solid rgba(255,255,255,0.25);
+    padding-top:10px;
+    margin-top:10px;
+  }
+  .doc-credential .doc-row span:first-child{opacity:0.75;}
+  .doc-credential .doc-row span:last-child{font-weight:700;}
+
+  .info-list{
+    background:white;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:4px 14px;
+  }
+  .info-row{
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-bottom:1px solid var(--borde);
+    font-size:13.5px;
+    gap:12px;
+  }
+  .info-row:last-child{border-bottom:none;}
+  .info-row .label{color:var(--gris-claro); flex-shrink:0;}
+  .info-row .value{color:var(--gris-texto); font-weight:600; text-align:right;}
+
+  .pill-btn{
+    display:block;
+    width:100%;
+    background:var(--morado);
+    color:white;
+    border:none;
+    border-radius:30px;
+    padding:13px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .pill-btn.secondary{
+    background:white;
+    color:var(--morado);
+    border:1.5px solid var(--morado);
+  }
+
+  .tab-row{
+    display:flex;
+    gap:6px;
+    margin-bottom:14px;
+    background:white;
+    border-radius:30px;
+    padding:4px;
+    box-shadow:var(--shadow);
+  }
+  .tab-btn{
+    flex:1;
+    border:none;
+    background:none;
+    padding:9px 0;
+    border-radius:26px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--gris-claro);
+    cursor:pointer;
+  }
+  .tab-btn.active{
+    background:var(--morado);
+    color:white;
+  }
+
+  .profile-head{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:10px 0 20px;
+  }
+  .profile-avatar{
+    width:84px;height:84px;
+    border-radius:50%;
+    background:var(--morado-bg);
+    color:var(--morado);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:700;
+    margin-bottom:10px;
+    border:3px solid white;
+    box-shadow:var(--shadow);
+  }
+  .profile-name{font-size:18px; font-weight:700; color:var(--gris-texto); margin:0;}
+  .profile-sub{font-size:13px; color:var(--gris-claro); margin:2px 0 0;}
+
+  /* ===== Menu lateral (hamburguesa) ===== */
+  .side-menu-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    z-index:300;
+    display:none;
+    max-width:430px;
+    margin:0 auto;
+  }
+  .side-menu-overlay.show{display:block;}
+  .side-menu{
+    position:absolute;
+    top:0;left:0;
+    width:78%;
+    max-width:320px;
+    height:100%;
+    background:white;
+    box-shadow:4px 0 24px rgba(0,0,0,0.2);
+    transform:translateX(-100%);
+    transition:transform .25s ease;
+    overflow-y:auto;
+  }
+  .side-menu-overlay.show .side-menu{transform:translateX(0);}
+  .side-menu-header{
+    background:var(--morado);
+    color:white;
+    padding:24px 18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .side-menu-avatar{
+    width:48px;height:48px;border-radius:50%;
+    background:rgba(255,255,255,0.25);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:16px;
+    border:2px solid white;
+  }
+  .side-menu-header .name{font-weight:700; font-size:15px;}
+  .side-menu-header .email{font-size:11.5px; opacity:0.85;}
+  .side-menu-list{padding:8px;}
+  .side-menu-item{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:13px 12px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    color:var(--gris-texto);
+  }
+  .side-menu-item:active{background:var(--morado-bg);}
+  .side-menu-item .ic{font-size:18px; color:var(--morado); width:22px; text-align:center;}
+  .side-menu-divider{height:1px; background:var(--borde); margin:8px 16px;}
+
+  .toast{
+    position:fixed;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--gris-texto);
+    color:white;
+    padding:11px 18px;
+    border-radius:30px;
+    font-size:13px;
+    opacity:0;
+    transition:all .25s;
+    z-index:400;
+    pointer-events:none;
+    max-width:80%;
+    text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  .screen{display:none;}
+  .screen.active{display:block;}
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  max-width:430px;
+  height:68px;
+  background:white;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  border-top:1px solid #ddd;
+  z-index:500;
+}
+.bottom-nav button{
+  background:none;
+  border:none;
+  color:#3F3FD1;
+  cursor:pointer;
+}
+.bottom-nav .material-icons{font-size:28px;}
+.screen{
+  opacity:0;
+  transform:translateX(20px);
+  transition:.25s ease;
+}
+.screen.active{
+  opacity:1;
+  transform:translateX(0);
+}
+
+
+:root{
+  --morado:#4238d8;
+}
+.topbar{
+  background:linear-gradient(135deg,#4238d8 0%,#5f56ff 100%) !important;
+}
+.card,.feature-card,.doc-credential{
+  border-radius:24px !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.08) !important;
+}
+.brand{
+  font-weight:900 !important;
+}
+h1,h2,h3,.card-title{
+  font-weight:800 !important;
+}
+
+</style>
+</head>
+<body>
+
+<div id="phone">
+
+  <!-- ============ HOME ============ -->
+  <div class="screen active" id="screen-home">
+    <div class="statusbar"></div>
+    <div class="topbar">
+      <div class="topbar-row">
+        <button class="menu-btn" onclick="openMenu()">☰</button>
+        <div class="brand"><span class="mi">mi</span>Argentina</div>
+        <div class="avatar-circle" onclick="goTo('perfil')" id="home-avatar">
+          <span id="home-avatar-text">U</span>
+          <span class="avatar-check">✓</span>
+        </div>
+      </div>
+      <p class="greeting" id="home-greeting">¡Hola Usuario!</p>
+    </div>
+
+    <div class="content" style="padding-top:0;">
+      <div class="alert-card">
+        <div class="alert-card-top">
+          <h3>Prevengamos el dengue: seguí las recomendaciones</h3>
+          <button class="alert-close" onclick="this.closest('.alert-card').style.display='none'">✕</button>
+        </div>
+        <p>Es muy importante descartar objetos que puedan servir de criadero. Para más información ingresá a <a href="#" onclick="event.preventDefault()">argentina.gob.ar/dengue</a></p>
+      </div>
+
+      <div class="feature-card" onclick="goTo('turnos')">
+      <div class="feature-icon">
+      <span class="material-icons">assignment</span>
+    </div>
+        <div class="feature-body">
+          <p>No tenés turnos programados</p>
+          <button class="feature-btn" onclick="event.stopPropagation(); goTo('turnos')">Sacá turno</button>
+        </div>
+      </div>
+
+      <div class="status-card" onclick="goTo('documentos')">
+        <p>¡Todas tus credenciales<br>están al día!</p>
+        <div class="status-icon-wrap">
+        <span class="material-icons">payments</span>
+          <span class="status-badge">✓</span>
+        </div>
+      </div>
+
+      <div class="section-title">¿Qué necesitás hoy?</div>
+      <div class="quick-grid">
+        <button class="quick-item" onclick="goTo('documentos')">
+        <span class="material-icons">badge</span>
+          <div class="quick-label">Documentos</div>
+        </button>
+        <button class="quick-item" onclick="goTo('vehiculos')">
+        <div class="quick-icon">
+        <span class="material-icons">directions_car</span>
+      </div>
+          <div class="quick-label">Vehículos</div>
+        </button>
+        <button class="quick-item" onclick="goTo('trabajo')">
+        <div class="quick-icon">
+        <span class="material-icons">work</span>
+      </div>
+          <div class="quick-label">Trabajo</div>
+        </button>
+        <button class="quick-item" onclick="goTo('salud')">
+        <div class="quick-icon">
+        <span class="material-icons">favorite</span>
+      </div>
+          <div class="quick-label">Salud</div>
+        </button>
+        <button class="quick-item" onclick="goTo('cobros')">
+        <div class="quick-icon">
+        <span class="material-icons">payments</span>
+      </div>
+          <div class="quick-label">Cobros</div>
+        </button>
+        <button class="quick-item" onclick="goTo('tramites')">
+        <div class="quick-icon">
+        <span class="material-icons">payments</span>
+      </div>
+          <div class="quick-label">Trámites</div>
+        </button>
+        <button class="quick-item" onclick="goTo('turnos')">
+        <div class="quick-icon">
+        <span class="material-icons">event</span>
+      </div>
+          <div class="quick-label">Turnos</div>
+        </button>
+        <button class="quick-item" onclick="goTo('hijos')">
+        <div class="quick-icon">
+        <span class="material-icons">family_restroom</span>
+      </div>
+          <div class="quick-label">Hijos</div>
+        </button>
+      </div>
+
+      <div class="profile-banner" onclick="goTo('perfil')">
+      <div class="profile-banner-icon">
+        <span class="material-icons">person</span>
+      </div>
+      <div>
+          <h3>Completá tu perfil</h3>
+          <p>Mantené todos tus datos actualizados</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DOCUMENTOS (lista) ============ -->
+  <div class="screen" id="screen-documentos">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('home')">‹</button>
+      <h1>Mis documentos</h1>
+    </div>
+    <div class="content">
+      <div class="section-title first">Documentos personales</div>
+      <div class="card" onclick="openDoc('dni')">
+        <div class="card-icon">🪪</div>
+        <div class="card-body">
+          <p class="card-title">DNI digital</p>
+          <p class="card-sub">Documento Nacional de Identidad</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+      <div class="card" onclick="openDoc('cuil')">
+        <div class="card-icon">📄</div>
+        <div class="card-body">
+          <p class="card-title">Constancia de CUIL</p>
+          <p class="card-sub">AFIP</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+      <div class="card" onclick="openDoc('licencia')">
+        <div class="card-icon">🚦</div>
+        <div class="card-body">
+          <p class="card-title">Licencia de conducir</p>
+          <p class="card-sub" id="lic-venc-preview">Vence 03/2027</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+      <div class="card" onclick="openDoc('salud')">
+        <div class="card-icon">🩺</div>
+        <div class="card-body">
+          <p class="card-title">Información de salud</p>
+          <p class="card-sub">Grupo sanguíneo, cobertura</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+
+      <div class="section-title">Documentos del vehículo</div>
+      <div class="card" onclick="goTo('vehiculos')">
+        <div class="card-icon">🚙</div>
+        <div class="card-body">
+          <p class="card-title">Cédula verde y seguro</p>
+          <p class="card-sub">Ver en Mis vehículos</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DETALLE DNI ============ -->
+  <div class="screen" id="screen-doc-dni">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('documentos')">‹</button>
+      <h1>DNI digital</h1>
+    </div>
+    <div class="content">
+      <div class="doc-credential">
+        <p class="doc-type">República Argentina</p>
+        <p class="doc-name" id="dni-nombre">Juan Pérez</p>
+        <p class="doc-id" id="dni-numero">DNI 30.123.456</p>
+        <div class="doc-row"><span>Sexo</span><span id="dni-sexo">M</span></div>
+        <div class="doc-row"><span>Nacionalidad</span><span>Argentina</span></div>
+        <div class="doc-row"><span>Fecha de nacimiento</span><span id="dni-nac">01/01/1995</span></div>
+      </div>
+      <div class="info-list">
+        <div class="info-row"><span class="label">Ejemplar</span><span class="value" id="dni-ejemplar">A</span></div>
+        <div class="info-row"><span class="label">Fecha de emisión</span><span class="value" id="dni-emision">10/05/2020</span></div>
+        <div class="info-row"><span class="label">Fecha de vencimiento</span><span class="value" id="dni-vence">10/05/2030</span></div>
+        <div class="info-row"><span class="label">Domicilio</span><span class="value" id="dni-domicilio">Av. Siempre Viva 742, CABA</span></div>
+      </div>
+      <button class="pill-btn" onclick="showToast('Mostrando código QR (simulado)')">Ver código QR</button>
+    </div>
+  </div>
+
+  <!-- ============ DETALLE CUIL ============ -->
+  <div class="screen" id="screen-doc-cuil">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('documentos')">‹</button>
+      <h1>Constancia de CUIL</h1>
+    </div>
+    <div class="content">
+      <div class="doc-credential">
+        <p class="doc-type">AFIP</p>
+        <p class="doc-name" id="cuil-nombre">Juan Pérez</p>
+        <p class="doc-id" id="cuil-numero">CUIL 20-30123456-7</p>
+        <div class="doc-row"><span>Actividad</span><span id="cuil-actividad">Empleado/a</span></div>
+      </div>
+      <div class="info-list">
+        <div class="info-row"><span class="label">Fecha de inscripción</span><span class="value" id="cuil-inscripcion">15/03/2015</span></div>
+        <div class="info-row"><span class="label">Estado</span><span class="value">Activo</span></div>
+      </div>
+      <button class="pill-btn secondary" onclick="showToast('Descargando constancia (simulado)')">Descargar PDF</button>
+    </div>
+  </div>
+
+  <!-- ============ DETALLE LICENCIA ============ -->
+  <div class="screen" id="screen-doc-licencia">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('documentos')">‹</button>
+      <h1>Licencia de conducir</h1>
+    </div>
+    <div class="content">
+      <div class="doc-credential">
+        <p class="doc-type">Licencia Nacional de Conducir</p>
+        <p class="doc-name" id="lic-nombre">Juan Pérez</p>
+        <p class="doc-id" id="lic-numero">DNI 30.123.456</p>
+        <div class="doc-row"><span>Clase</span><span id="lic-clase">B1</span></div>
+        <div class="doc-row"><span>Vence</span><span id="lic-vence">03/2027</span></div>
+      </div>
+      <div class="info-list">
+        <div class="info-row"><span class="label">Otorgada en</span><span class="value" id="lic-municipio">CABA</span></div>
+        <div class="info-row"><span class="label">Grupo sanguíneo</span><span class="value" id="lic-sangre">O+</span></div>
+        <div class="info-row"><span class="label">Donante de órganos</span><span class="value" id="lic-donante">Sí</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DETALLE SALUD ============ -->
+  <div class="screen" id="screen-doc-salud">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('documentos')">‹</button>
+      <h1>Información de salud</h1>
+    </div>
+    <div class="content">
+      <div class="info-list">
+        <div class="info-row"><span class="label">Grupo sanguíneo</span><span class="value" id="salud-sangre">O+</span></div>
+        <div class="info-row"><span class="label">Cobertura médica</span><span class="value" id="salud-cobertura">OSDE</span></div>
+        <div class="info-row"><span class="label">Alergias</span><span class="value" id="salud-alergias">Ninguna registrada</span></div>
+        <div class="info-row"><span class="label">Donante de órganos</span><span class="value" id="salud-donante">Sí</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VEHICULOS (lista) ============ -->
+  <div class="screen" id="screen-vehiculos">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('home')">‹</button>
+      <h1>Mis vehículos</h1>
+    </div>
+    <div class="content">
+      <div class="card" onclick="openVeh('auto1')">
+        <div class="card-icon">🚙</div>
+        <div class="card-body">
+          <p class="card-title" id="veh1-marca-list">Volkswagen Gol Trend</p>
+          <p class="card-sub" id="veh1-patente-list">AB 123 CD</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+      <div class="lock-note">🔒 Para agregar otro vehículo, vinculá el dominio desde el Registro de la Propiedad Automotor (no disponible en esta versión educativa).</div>
+    </div>
+  </div>
+
+  <!-- ============ DETALLE VEHICULO ============ -->
+  <div class="screen" id="screen-veh-detalle">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('vehiculos')">‹</button>
+      <h1 id="veh-detalle-title">Cédula verde</h1>
+    </div>
+    <div class="content">
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="vehTab('cedula')" id="tab-cedula">Cédula verde</button>
+        <button class="tab-btn" onclick="vehTab('seguro')" id="tab-seguro">Seguro</button>
+      </div>
+
+      <div id="veh-tab-cedula">
+        <div class="doc-credential">
+          <p class="doc-type">Cédula de Identificación del Automotor</p>
+          <p class="doc-name" id="veh-patente">AB 123 CD</p>
+          <p class="doc-id" id="veh-marca-modelo">Volkswagen Gol Trend</p>
+          <div class="doc-row"><span>Titular</span><span id="veh-titular">Juan Pérez</span></div>
+          <div class="doc-row"><span>Año</span><span id="veh-anio">2019</span></div>
+        </div>
+        <div class="info-list">
+          <div class="info-row"><span class="label">Tipo</span><span class="value" id="veh-tipo">Automóvil</span></div>
+          <div class="info-row"><span class="label">Marca</span><span class="value" id="veh-marca">Volkswagen</span></div>
+          <div class="info-row"><span class="label">Modelo</span><span class="value" id="veh-modelo">Gol Trend</span></div>
+          <div class="info-row"><span class="label">Motor</span><span class="value" id="veh-motor">CWB123456</span></div>
+          <div class="info-row"><span class="label">Chasis</span><span class="value" id="veh-chasis">9BWAB05W1KP123456</span></div>
+        </div>
+      </div>
+
+      <div id="veh-tab-seguro" style="display:none;">
+        <div class="info-list">
+          <div class="info-row"><span class="label">Compañía</span><span class="value" id="seg-compania">La Caja Seguros</span></div>
+          <div class="info-row"><span class="label">N° de póliza</span><span class="value" id="seg-poliza">4455667788</span></div>
+          <div class="info-row"><span class="label">Cobertura</span><span class="value" id="seg-cobertura">Terceros completo</span></div>
+          <div class="info-row"><span class="label">Vigencia</span><span class="value" id="seg-vigencia">Hasta 30/11/2026</span></div>
+        </div>
+      </div>
+
+      <button class="pill-btn secondary" onclick="showToast('Función de habilitar conductor no disponible en esta versión')">Habilitar a otra persona a conducir</button>
+    </div>
+  </div>
+
+  <!-- ============ TRABAJO ============ -->
+  <div class="screen" id="screen-trabajo">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('home')">‹</button>
+      <h1>Trabajo</h1>
+    </div>
+    <div class="content">
+      <div class="card" onclick="showToast('Historial laboral no disponible en esta versión educativa')">
+        <div class="card-icon">💼</div>
+        <div class="card-body">
+          <p class="card-title">Historia laboral</p>
+          <p class="card-sub">ANSES</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+      <div class="card" onclick="showToast('Certificado no disponible en esta versión educativa')">
+        <div class="card-icon">📄</div>
+        <div class="card-body">
+          <p class="card-title">Certificado de servicios</p>
+          <p class="card-sub">AFIP / ANSES</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SALUD (sección general) ============ -->
+  <div class="screen" id="screen-salud">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('home')">‹</button>
+      <h1>Salud</h1>
+    </div>
+    <div class="content">
+      <div class="card" onclick="openDoc('salud')">
+        <div class="card-icon">🩺</div>
+        <div class="card-body">
+          <p class="card-title">Mi información de salud</p>
+          <p class="card-sub">Grupo sanguíneo, cobertura, alergias</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+      <div class="card" onclick="showToast('Carnet de vacunación no disponible en esta versión educativa')">
+        <div class="card-icon">💉</div>
+        <div class="card-body">
+          <p class="card-title">Carnet de vacunación</p>
+          <p class="card-sub">Calendario nacional</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+      <div class="card" onclick="showToast('CUD no disponible en esta versión educativa')">
+        <div class="card-icon">♿</div>
+        <div class="card-body">
+          <p class="card-title">Certificado Único de Discapacidad</p>
+          <p class="card-sub">ANDIS</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COBROS ============ -->
+  <div class="screen" id="screen-cobros">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('home')">‹</button>
+      <h1>Cobros</h1>
+    </div>
+    <div class="content">
+      <div class="status-card" style="margin-bottom:14px;">
+        <p>No tenés cobros ni planes sociales asociados a tu perfil</p>
+        <div class="status-icon-wrap">💲</div>
+      </div>
+      <div class="card" onclick="showToast('Tarjeta Alimentar no disponible en esta versión educativa')">
+        <div class="card-icon">💳</div>
+        <div class="card-body">
+          <p class="card-title">Tarjeta Alimentar</p>
+          <p class="card-sub">Consultá fecha de cobro</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HIJOS ============ -->
+  <div class="screen" id="screen-hijos">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('home')">‹</button>
+      <h1>Hijos</h1>
+    </div>
+    <div class="content">
+      <div class="status-card" style="margin-bottom:14px;">
+        <p>No tenés hijos asociados a tu perfil</p>
+        <div class="status-icon-wrap">👨‍👧</div>
+      </div>
+      <button class="pill-btn secondary" onclick="showToast('Asociar hijos no disponible en esta versión educativa')">Asociar a un hijo o hija</button>
+    </div>
+  </div>
+
+  <!-- ============ TURNOS ============ -->
+  <div class="screen" id="screen-turnos">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('home')">‹</button>
+      <h1>Turnos</h1>
+    </div>
+    <div class="content">
+      <div class="section-title first">Próximos turnos</div>
+      <div class="card" onclick="showToast('Detalle de turno (simulado)')">
+        <div class="card-icon">📅</div>
+        <div class="card-body">
+          <p class="card-title">Renovación de licencia</p>
+          <p class="card-sub">14/07/2026 · 10:30 hs · Centro de Renovación CABA</p>
+        </div>
+        <span class="badge warn">Pendiente</span>
+      </div>
+      <div class="card" onclick="showToast('Detalle de turno (simulado)')">
+        <div class="card-icon">🩺</div>
+        <div class="card-body">
+          <p class="card-title">Vacunación</p>
+          <p class="card-sub">02/08/2026 · 09:00 hs · Centro de salud N°12</p>
+        </div>
+        <span class="badge">Confirmado</span>
+      </div>
+
+      <div class="section-title">Sacar nuevo turno</div>
+      <div class="card" onclick="showToast('Búsqueda de organismos no disponible en esta versión educativa')">
+        <div class="card-icon">➕</div>
+        <div class="card-body">
+          <p class="card-title">Buscar turno por organismo</p>
+          <p class="card-sub">Ej: ANSES, Registro Civil, RENAPER</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TRAMITES ============ -->
+  <div class="screen" id="screen-tramites">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('home')">‹</button>
+      <h1>Trámites</h1>
+    </div>
+    <div class="content">
+      <div class="section-title first">En curso</div>
+      <div class="card" onclick="showToast('Seguimiento de trámite (simulado)')">
+        <div class="card-icon">🛂</div>
+        <div class="card-body">
+          <p class="card-title">Pasaporte</p>
+          <p class="card-sub">Solicitado el 02/06/2026</p>
+        </div>
+        <span class="badge warn">En proceso</span>
+      </div>
+
+      <div class="section-title">Trámites disponibles</div>
+      <div class="card" onclick="showToast('Inicio de trámite no disponible en esta versión educativa')">
+        <div class="card-icon">♿</div>
+        <div class="card-body">
+          <p class="card-title">Símbolo internacional de acceso</p>
+          <p class="card-sub">ANDIS</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+      <div class="card" onclick="showToast('Inicio de trámite no disponible en esta versión educativa')">
+        <div class="card-icon">🛣️</div>
+        <div class="card-body">
+          <p class="card-title">Exención de peajes</p>
+          <p class="card-sub">Personas con discapacidad</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+      <div class="card" onclick="showToast('Inicio de trámite no disponible en esta versión educativa')">
+        <div class="card-icon">💡</div>
+        <div class="card-body">
+          <p class="card-title">Subsidios de luz y gas</p>
+          <p class="card-sub">Consultá tu estado</p>
+        </div>
+        <div class="card-chevron">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PERFIL ============ -->
+  <div class="screen" id="screen-perfil">
+    <div class="subpage-header">
+      <button class="back-btn" onclick="goTo('home')">‹</button>
+      <h1>Mi perfil</h1>
+    </div>
+    <div class="content">
+      <div class="profile-head">
+        <div class="profile-avatar" id="perfil-avatar">U</div>
+        <p class="profile-name" id="perfil-nombre">Juan Pérez</p>
+        <p class="profile-sub" id="perfil-email">juan.perez@correo.com</p>
+      </div>
+
+      <div class="lock-note">🔒 Estos datos se cargaron una sola vez al iniciar la app y no se pueden modificar, tal como pide la consigna del trabajo.</div>
+
+      <div class="info-list">
+        <div class="info-row"><span class="label">Nombre completo</span><span class="value" id="perfil-nombre2">Juan Pérez</span></div>
+        <div class="info-row"><span class="label">DNI</span><span class="value" id="perfil-dni">30.123.456</span></div>
+        <div class="info-row"><span class="label">CUIL</span><span class="value" id="perfil-cuil">20-30123456-7</span></div>
+        <div class="info-row"><span class="label">Fecha de nacimiento</span><span class="value" id="perfil-nac">01/01/1995</span></div>
+        <div class="info-row"><span class="label">Email</span><span class="value" id="perfil-email2">juan.perez@correo.com</span></div>
+        <div class="info-row"><span class="label">Teléfono</span><span class="value" id="perfil-tel">+54 9 11 1234-5678</span></div>
+        <div class="info-row"><span class="label">Domicilio</span><span class="value" id="perfil-domicilio">Av. Siempre Viva 742, CABA</span></div>
+      </div>
+
+      <button class="pill-btn secondary" onclick="showToast('Cerrar sesión no disponible en esta versión educativa')">Cerrar sesión</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Menú lateral hamburguesa -->
+<div class="side-menu-overlay" id="side-menu-overlay" onclick="closeMenuOnOverlay(event)">
+  <div class="side-menu">
+    <div class="side-menu-header">
+      <div class="side-menu-avatar" id="menu-avatar">U</div>
+      <div>
+        <div class="name" id="menu-nombre">Juan Pérez</div>
+        <div class="email" id="menu-email">juan.perez@correo.com</div>
+      </div>
+    </div>
+    <div class="side-menu-list">
+      <div class="side-menu-item" onclick="closeMenu(); goTo('home')"><span class="ic">🏠</span> Inicio</div>
+      <div class="side-menu-item" onclick="closeMenu(); goTo('documentos')"><span class="ic">🪪</span> Documentos</div>
+      <div class="side-menu-item" onclick="closeMenu(); goTo('vehiculos')"><span class="ic">🚗</span> Vehículos</div>
+      <div class="side-menu-item" onclick="closeMenu(); goTo('trabajo')"><span class="ic">💼</span> Trabajo</div>
+      <div class="side-menu-item" onclick="closeMenu(); goTo('salud')"><span class="ic">❤️</span> Salud</div>
+      <div class="side-menu-item" onclick="closeMenu(); goTo('cobros')"><span class="ic">💲</span> Cobros</div>
+      <div class="side-menu-item" onclick="closeMenu(); goTo('tramites')"><span class="ic">📄</span> Trámites</div>
+      <div class="side-menu-item" onclick="closeMenu(); goTo('turnos')"><span class="ic">📅</span> Turnos</div>
+      <div class="side-menu-item" onclick="closeMenu(); goTo('hijos')"><span class="ic">👨‍👧</span> Hijos</div>
+      <div class="side-menu-divider"></div>
+      <div class="side-menu-item" onclick="closeMenu(); goTo('perfil')"><span class="ic">👤</span> Mi perfil</div>
+      <div class="side-menu-item" onclick="closeMenu(); showToast('Cerrar sesión no disponible en esta versión educativa')"><span class="ic">🚪</span> Cerrar sesión</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   DATOS DE EJEMPLO - se cargan UNA SOLA VEZ al iniciar la app
+   y no se pueden modificar desde la interfaz (según la consigna).
+   Para cambiarlos hay que editar este objeto en el código fuente.
+   ========================================================= */
+const USER_DATA = {
+  nombre: "Juan Pérez",
+  dni: "30.123.456",
+  cuil: "20-30123456-7",
+  sexo: "M",
+  nacionalidad: "Argentina",
+  fechaNacimiento: "01/01/1995",
+  domicilio: "Av. Siempre Viva 742, CABA",
+  email: "juan.perez@correo.com",
+  telefono: "+54 9 11 1234-5678",
+  dniEjemplar: "A",
+  dniEmision: "10/05/2020",
+  dniVencimiento: "10/05/2030",
+  cuilActividad: "Empleado/a",
+  cuilInscripcion: "15/03/2015",
+  licenciaClase: "B1",
+  licenciaVencimiento: "03/2027",
+  licenciaMunicipio: "CABA",
+  grupoSanguineo: "O+",
+  donanteOrganos: "Sí",
+  cobertura: "OSDE",
+  alergias: "Ninguna registrada",
+  vehiculo: {
+    patente: "AB 123 CD",
+    marca: "Volkswagen",
+    modelo: "Gol Trend",
+    anio: "2019",
+    tipo: "Automóvil",
+    motor: "CWB123456",
+    chasis: "9BWAB05W1KP123456",
+    seguroCompania: "La Caja Seguros",
+    seguroPoliza: "4455667788",
+    seguroCobertura: "Terceros completo",
+    seguroVigencia: "Hasta 30/11/2026"
+  }
+};
+
+Object.freeze(USER_DATA);
+Object.freeze(USER_DATA.vehiculo);
+
+function initials(name){
+  return name.split(" ").filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+}
+
+function fillData(){
+  const d = USER_DATA;
+  const v = d.vehiculo;
+  const firstName = d.nombre.split(" ")[0];
+
+  document.getElementById('home-greeting').textContent = "¡Hola " + firstName + "!";
+  document.getElementById('home-avatar-text').textContent = initials(d.nombre);
+  document.getElementById('menu-avatar').textContent = initials(d.nombre);
+  document.getElementById('menu-nombre').textContent = d.nombre;
+  document.getElementById('menu-email').textContent = d.email;
+
+  // DNI
+  document.getElementById('dni-nombre').textContent = d.nombre;
+  document.getElementById('dni-numero').textContent = "DNI " + d.dni;
+  document.getElementById('dni-sexo').textContent = d.sexo;
+  document.getElementById('dni-nac').textContent = d.fechaNacimiento;
+  document.getElementById('dni-ejemplar').textContent = d.dniEjemplar;
+  document.getElementById('dni-emision').textContent = d.dniEmision;
+  document.getElementById('dni-vence').textContent = d.dniVencimiento;
+  document.getElementById('dni-domicilio').textContent = d.domicilio;
+
+  // CUIL
+  document.getElementById('cuil-nombre').textContent = d.nombre;
+  document.getElementById('cuil-numero').textContent = "CUIL " + d.cuil;
+  document.getElementById('cuil-actividad').textContent = d.cuilActividad;
+  document.getElementById('cuil-inscripcion').textContent = d.cuilInscripcion;
+
+  // Licencia
+  document.getElementById('lic-nombre').textContent = d.nombre;
+  document.getElementById('lic-numero').textContent = "DNI " + d.dni;
+  document.getElementById('lic-clase').textContent = d.licenciaClase;
+  document.getElementById('lic-vence').textContent = d.licenciaVencimiento;
+  document.getElementById('lic-municipio').textContent = d.licenciaMunicipio;
+  document.getElementById('lic-sangre').textContent = d.grupoSanguineo;
+  document.getElementById('lic-donante').textContent = d.donanteOrganos;
+  document.getElementById('lic-venc-preview').textContent = "Vence " + d.licenciaVencimiento;
+
+  // Salud
+  document.getElementById('salud-sangre').textContent = d.grupoSanguineo;
+  document.getElementById('salud-cobertura').textContent = d.cobertura;
+  document.getElementById('salud-alergias').textContent = d.alergias;
+  document.getElementById('salud-donante').textContent = d.donanteOrganos;
+
+  // Vehiculo - lista
+  document.getElementById('veh1-marca-list').textContent = v.marca + " " + v.modelo;
+  document.getElementById('veh1-patente-list').textContent = v.patente;
+
+  // Vehiculo - detalle
+  document.getElementById('veh-patente').textContent = v.patente;
+  document.getElementById('veh-marca-modelo').textContent = v.marca + " " + v.modelo;
+  document.getElementById('veh-titular').textContent = d.nombre;
+  document.getElementById('veh-anio').textContent = v.anio;
+  document.getElementById('veh-tipo').textContent = v.tipo;
+  document.getElementById('veh-marca').textContent = v.marca;
+  document.getElementById('veh-modelo').textContent = v.modelo;
+  document.getElementById('veh-motor').textContent = v.motor;
+  document.getElementById('veh-chasis').textContent = v.chasis;
+
+  document.getElementById('seg-compania').textContent = v.seguroCompania;
+  document.getElementById('seg-poliza').textContent = v.seguroPoliza;
+  document.getElementById('seg-cobertura').textContent = v.seguroCobertura;
+  document.getElementById('seg-vigencia').textContent = v.seguroVigencia;
+
+  // Perfil
+  document.getElementById('perfil-avatar').textContent = initials(d.nombre);
+  document.getElementById('perfil-nombre').textContent = d.nombre;
+  document.getElementById('perfil-nombre2').textContent = d.nombre;
+  document.getElementById('perfil-email').textContent = d.email;
+  document.getElementById('perfil-email2').textContent = d.email;
+  document.getElementById('perfil-dni').textContent = d.dni;
+  document.getElementById('perfil-cuil').textContent = d.cuil;
+  document.getElementById('perfil-nac').textContent = d.fechaNacimiento;
+  document.getElementById('perfil-tel').textContent = d.telefono;
+  document.getElementById('perfil-domicilio').textContent = d.domicilio;
+}
+
+/* =========================================================
+   NAVEGACIÓN
+   ========================================================= */
+function goTo(name){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('screen-' + name);
+  if(target) target.classList.add('active');
+  document.getElementById('phone').scrollTo(0,0);
+  window.scrollTo(0,0);
+}
+
+function openDoc(type){
+  goTo('doc-' + type);
+}
+
+let currentVeh = 'auto1';
+function openVeh(id){
+  currentVeh = id;
+  vehTab('cedula');
+  goTo('veh-detalle');
+}
+
+function vehTab(tab){
+  document.getElementById('tab-cedula').classList.toggle('active', tab==='cedula');
+  document.getElementById('tab-seguro').classList.toggle('active', tab==='seguro');
+  document.getElementById('veh-tab-cedula').style.display = tab==='cedula' ? 'block' : 'none';
+  document.getElementById('veh-tab-seguro').style.display = tab==='seguro' ? 'block' : 'none';
+  document.getElementById('veh-detalle-title').textContent = tab==='cedula' ? 'Cédula verde' : 'Seguro del vehículo';
+}
+
+function openMenu(){
+  document.getElementById('side-menu-overlay').classList.add('show');
+}
+function closeMenu(){
+  document.getElementById('side-menu-overlay').classList.remove('show');
+}
+function closeMenuOnOverlay(e){
+  if(e.target.id === 'side-menu-overlay') closeMenu();
+}
+
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+// Init
+fillData();
+</script>
+
+<div class="bottom-nav">
+  <button onclick="goTo('home')"><span class="material-icons">home</span></button>
+  <button onclick="goTo('documentos')"><span class="material-icons">badge</span></button>
+  <button onclick="goTo('turnos')"><span class="material-icons">event</span></button>
+  <button onclick="goTo('perfil')"><span class="material-icons">person</span></button>
+</div>
+
+</body>
+</html>
